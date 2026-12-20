@@ -1,6 +1,6 @@
 # k-transfer-bandwidth
 
-K0516 · 带宽调度 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0516 · 带宽调度 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 字节速率令牌桶带宽调度器：毫秒级补充、突发上限钳位、超额等待时间计算与单调时钟校验。
 
@@ -11,7 +11,7 @@ K0516 · 带宽调度 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import transfer_bandwidth;`：
 
 ```sh
-k add kense-labs/k-transfer-bandwidth --version "^0.1.0"
+k add kense-labs/k-transfer-bandwidth --version "^0.1.1"
 k lock
 k audit
 ```
