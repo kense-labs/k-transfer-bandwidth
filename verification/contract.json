@@ -1,0 +1,8 @@
+{
+  "scope": "字节速率令牌桶带宽调度器：毫秒级补充、突发上限钳位、超额等待时间计算与单调时钟校验。",
+  "domain": "可用字节预算、流逝毫秒、请求传输字节与突发容量边界组合。",
+  "mutant": [
+    "shaper.avail < bytes_req",
+    "shaper.avail <= bytes_req"
+  ]
+}
