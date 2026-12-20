@@ -20,5 +20,12 @@ fn main() {
     // 03: exact depletion succeeds
     let r3 = transfer_bandwidth::acquire_bandwidth(sh, 3, 5);
     assert(r3.ok && r3.remaining_bytes == 0);
+    // diagnostic coverage
+    assert(transfer_bandwidth::bandwidth_diagnostic(0) == "ok");
+    assert(transfer_bandwidth::bandwidth_diagnostic(1) == "invalid_request_size");
+    assert(transfer_bandwidth::bandwidth_diagnostic(2) == "clock_regression");
+    assert(transfer_bandwidth::bandwidth_diagnostic(3) == "bandwidth_budget_exhausted");
+    assert(transfer_bandwidth::bandwidth_diagnostic(99) == "unknown_bandwidth_error");
+    assert(transfer_bandwidth::bandwidth_diagnostic(-1) == "unknown_bandwidth_error");
     print("E2E OK");
 }
