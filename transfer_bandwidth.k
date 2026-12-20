@@ -1,6 +1,6 @@
 namespace transfer_bandwidth;
 import std;
-import .internal.core;
+import .internal.transfer_bandwidth_core;
 
 struct BandwidthShaper {
     bytes_per_ms: i64 = 100,
@@ -47,7 +47,7 @@ fn acquire_bandwidth(shaper: BandwidthShaper&, now_ms: i64, bytes_req: i64) -> G
         shaper.last_ms = now_ms;
     }
     if shaper.avail < bytes_req {
-        let wait = core::ceil_div(bytes_req - shaper.avail, shaper.bytes_per_ms);
+        let wait = transfer_bandwidth_core::ceil_div(bytes_req - shaper.avail, shaper.bytes_per_ms);
         return GrantResult { ok: false, rc: 3, granted_bytes: 0, remaining_bytes: shaper.avail, wait_ms: wait };
     }
     shaper.avail -= bytes_req;
