@@ -17,13 +17,13 @@ struct GrantResult {
     wait_ms:         i64  = 0,
 }
 
-fn new_shaper(bytes_per_ms: i64, burst_bytes: i64, start_ms: i64) -> BandwidthShaper {
+inline fn new_shaper(bytes_per_ms: i64, burst_bytes: i64, start_ms: i64) -> BandwidthShaper {
     var rate = if bytes_per_ms < 1 { 1 } else { bytes_per_ms };
     var burst = if burst_bytes < rate { rate } else { burst_bytes };
     return BandwidthShaper { bytes_per_ms: rate, burst_bytes: burst, avail: burst, last_ms: start_ms };
 }
 
-fn bandwidth_diagnostic(rc: i64) -> const u8[:] {
+inline fn bandwidth_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_request_size"; }
     if rc == 2 { return "clock_regression"; }
@@ -31,7 +31,7 @@ fn bandwidth_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_bandwidth_error";
 }
 
-fn acquire_bandwidth(shaper: BandwidthShaper&, now_ms: i64, bytes_req: i64) -> GrantResult {
+inline fn acquire_bandwidth(shaper: BandwidthShaper&, now_ms: i64, bytes_req: i64) -> GrantResult {
     if bytes_req <= 0 || bytes_req > shaper.burst_bytes {
         return GrantResult { ok: false, rc: 1, remaining_bytes: shaper.avail, .. };
     }
